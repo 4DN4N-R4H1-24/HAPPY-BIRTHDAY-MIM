@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mim!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            height: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* লোডিং স্ক্রিন */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid #ff3860;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* মেইন পেজ লেআউট */
+        #main-page {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://raw.githubusercontent.com/sourav-da/Upload-/refs/heads/main/Messenger_creation_0A57016A-8D87-4E62-91AB-C746600D5EA3.png');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        /* শিরোনাম এবং ইমোজি ব্যালেন্সিং */
+        h1 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            padding: 0 15px;
+            text-shadow: 0 0 7px #fff, 0 0 15px #ff3860, 0 0 30px #ff3860;
+        }
+
+        .emoji-line {
+            display: block;
+            font-size: 2.5rem;
+            margin-top: 10px;
+            filter: drop-shadow(0 0 10px #ff3860);
+        }
+
+        .gift-container {
+            display: inline-block;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .gift-box {
+            width: 150px;
+            transition: transform 0.3s;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .gift-subtext {
+            color: #ffffff;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* পপআপ বক্স */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(10, 10, 10, 0.98);
+            padding: 35px;
+            border-radius: 25px;
+            z-index: 1000;
+            text-align: center;
+            width: 85%;
+            max-width: 360px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,1);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #popup.active {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* গোল ছবি ও নিওন লাইট */
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 15px #00fff2, 0 0 30px #00fff2;
+        }
+
+        .wish-text {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* ক্লোজ বাটন */
+        #close-btn {
+            background: transparent;
+            color: #ff3860;
+            border: 2px solid #ff3860;
+            padding: 10px 35px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #close-btn:hover {
+            background: #ff3860;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 56, 96, 0.6);
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            .emoji-line { font-size: 2rem; }
+            .gift-box { width: 130px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="font-family: Arial; font-size: 14px; letter-spacing: 1px;">Something special for you.</p>
+    </div>
+
+    <div id="main-page">
+        <h1>
+            CLAIM YOUR BIRTHDAY GIFT 
+            <span class="emoji-line">😊🫶🏻🤍</span>
+        </h1>
+        
+        <div class="gift-container" onclick="celebrate()">
+            <img src="https://raw.githubusercontent.com/sourav-da/Upload-/refs/heads/main/1000059003-removebg-preview.png" 
+                 alt="Gift" class="gift-box">
+            <p class="gift-subtext">This Is For You.</p>
+        </div>
+
+        <div id="popup">
+            <img src="https://raw.githubusercontent.com/sourav-da/Upload-/refs/heads/main/Messenger_creation_DF93B53C-D60E-42B4-95E9-66C0A82F2B4F.jpeg" 
+                 alt="Queen" class="profile-img">
+            <p class="wish-text">" Cheers to another year of us, Mim. Happy Birthday, my queen! "</p>
+            <button id="close-btn" onclick="closeGift()">Close</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" src="https://github.com/sourav-da/Upload-/raw/refs/heads/main/Happy%20Birthday%20Meri%20Jaan%20%F0%9F%8E%82%E2%9D%A4%EF%B8%8F%20WhatsApp%20Status%20_%20Shorts%20_shortsfeed%20_viral(MP3_160K).mp3"></audio>
+
+    <script>
+        // লোডিং স্ক্রিন ৪ সেকেন্ড
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.getElementById('main-page').style.display = 'block';
+                }, 500);
+            }, 4000);
+        });
+
+        function celebrate() {
+            const music = document.getElementById('bg-music');
+            const popup = document.getElementById('popup');
+
+            music.play().catch(e => console.log("Audio play started"));
+
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+
+            // কনফেটি/আতশবাজি
+            var end = Date.now() + (3 * 1000);
+            var colors = ['#ff3860', '#00fff2', '#ffffff', '#ffeb3b'];
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            popup.classList.add('active');
+        }
+
+        // ক্লোজ বাটনের ফাংশন (গানও বন্ধ হবে)
+        function closeGift() {
+            const popup = document.getElementById('popup');
+            const music = document.getElementById('bg-music');
+            
+            popup.classList.remove('active'); // পপআপ বন্ধ
+            music.pause(); // গান থামিয়ে দেওয়া
+            music.currentTime = 0; // গানটি শুরু থেকে রিসেট করে রাখা (ঐচ্ছিক)
+        }
+    </script>
+</body>
+</html>
